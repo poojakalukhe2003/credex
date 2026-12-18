@@ -1,0 +1,8 @@
+# Build Log
+
+## Day 1 — 2026-12-18
+**Hours worked:** 3.5
+**Shipped today:** Created the `credex` repository on Next.js + TypeScript + Tailwind CSS + Zod + Vitest; configured GitHub Actions CI (`.github/workflows/ci.yml`) for lint, typecheck, and tests; verified live per-1M token, prompt-caching, and batch pricing across 7 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, Together AI, and Groq) in `PRICING_SOURCES.md`; mapped quality tiers across all 6 task types in `MODEL_TIERS.md`; drafted landing page messaging and 5 FAQs in `LANDING_COPY.md`; and added initial domain types (`src/lib/engine/types.ts`).
+**Learned:** DeepSeek retired legacy `deepseek-chat`/`deepseek-reasoner` endpoints in favor of `deepseek-v4-pro` and `deepseek-flash` with peak vs. off-peak (50% lower) pricing rather than a separate Batch API, and Groq's batch discount does not stack with prompt caching—both nuances must be explicitly modeled in the deterministic cost engine tomorrow so we never overstate savings.
+**Stuck on:** `vitest@5.x` conflicted with `@types/node@^20` and hit a Windows `rolldown` native-binding error (`@rolldown/binding-wasm32-wasi`); resolved by upgrading `@types/node` to `^22` and pinning `vitest@^3.2.4`, after which `lint`, `typecheck`, and `vitest run` all passed. Also noted DeepSeek's 2-model API lineup alongside 6 other 3-tier providers (7 providers total).
+**Tomorrow:** Implement the full 20-model pricing & tier catalog, build the deterministic 5-stage waterfall cost engine (`cost-engine.ts`) with strict non-double-counting math, write 6+ cost engine tests, document them in `TESTS.md`, and run Customer Call #1.
